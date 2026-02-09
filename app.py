@@ -1,23 +1,8 @@
 from flask import Flask,render_template,redirect,request
 from flask_sqlalchemy import SQLAlchemy
-from flask_assets import Environment,Bundle
 from datetime import datetime
 
 app = Flask(__name__)
-
-# Setup Flask-Assets
-assets = Environment(app)
-
-# Define SCSS Bundle (compiles SCSS -> CSS)
-scss = Bundle(
-    'scss/style.scss',   # input SCSS file
-    filters='libsass',   # use libsass to compile
-    output='css/style.css'
-)
-
-assets.register('scss_all', scss)
-scss.build()   # 👈 force build once on startup
-
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
 db = SQLAlchemy(app)
@@ -82,9 +67,8 @@ def edit(id :int):
         return render_template('edit.html',task=task)
 
 #runner and debugger
-
-if __name__ == "__main__":
-    with app.app_context():
+with app.app_context():
         db.create_all()
 
+if __name__ == "__main__":  
     app.run(debug=True)
